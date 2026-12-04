@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>個別相談フォーム | 株式会社アナログPR</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 16px; color: #1f2937; background: #f8fafc; }
+  h1 { font-size: 20px; margin: 8px 0 4px; }
+  p.lead { font-size: 13px; color: #475569; margin: 0 0 16px; line-height: 1.6; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); max-width: 640px; margin: 0 auto; }
+  label.title { display: block; font-weight: bold; font-size: 14px; margin: 16px 0 6px; }
+  label.title:first-child { margin-top: 0; }
+  .req { color: #dc2626; font-size: 11px; margin-left: 4px; }
+  input[type=text], input[type=email], select, textarea {
+    width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px;
+    border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
+  }
+  textarea { min-height: 72px; }
+  .check, .radio { display: block; font-size: 14px; padding: 6px 0; }
+  .check input, .radio input { margin-right: 8px; transform: scale(1.2); }
+  button.submit {
+    width: 100%; margin-top: 20px; padding: 14px; font-size: 16px; font-weight: bold;
+    color: #fff; background: #06c755; border: none; border-radius: 10px;
+  }
+  button.submit:disabled { background: #94a3b8; }
+  .err { color: #dc2626; font-size: 13px; margin-top: 10px; display: none; }
+  #result { display: none; }
+  a.book {
+    display: block; text-align: center; margin-top: 12px; padding: 14px;
+    background: #1f3a5f; color: #fff; font-weight: bold; font-size: 16px;
+    border-radius: 10px; text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<div class="card" id="formCard">
+  <h1>個別相談フォーム</h1>
+  <p class="lead">個別相談のお申し込みありがとうございます。以下にご回答ください。送信後に、日程の予約リンクが表示されます。</p>
+  <form id="f" onsubmit="return false;">
+    <label class="title">会社名<span class="req">必須</span></label>
+    <input type="text" id="company">
+    <label class="title">お名前<span class="req">必須</span></label>
+    <input type="text" id="name">
+    <label class="title">メールアドレス<span class="req">必須</span></label>
+    <input type="email" id="email">
+    <label class="title">ご相談内容に最も近いもの（複数選択可）<span class="req">必須</span></label>
+    <label class="check"><input type="checkbox" class="topic" value="自社の課題がPR・メディアの力で解決できるか確認したい">自社の課題がPR・メディアの力で解決できるか確認したい</label>
+    <label class="check"><input type="checkbox" class="topic" value="自社のPR・メディア戦略をいっしょに考えてほしい">自社のPR・メディア戦略をいっしょに考えてほしい</label>
+    <label class="check"><input type="checkbox" class="topic" value="アナログPRのサービスの詳細が知りたい">アナログPRのサービスの詳細が知りたい</label>
+    <label class="check"><input type="checkbox" class="topic" value="丸ごとプランを練ってほしい">丸ごとプランを練ってほしい</label>
+    <label class="title">その他・補足（任意）</label>
+    <textarea id="note"></textarea>
+    <label class="title">PR診断（メニューの「PR診断」）は完了していますか？<span class="req">必須</span></label>
+    <label class="radio"><input type="radio" name="diag" value="完了した">完了した</label>
+    <label class="radio"><input type="radio" name="diag" value="まだしていない">まだしていない</label>
+    <label class="title">担当者の希望（任意）</label>
+    <select id="pref">
+      <option value="">希望なし</option>
+      <option value="小池真由">小池真由</option>
+      <option value="小池伽宗">小池伽宗</option>
+      <option value="大石">大石</option>
+      <option value="米井">米井</option>
+      <option value="池田">池田</option>
+    </select>
+    <div class="err" id="err"></div>
+    <button class="submit" id="btn" onclick="submitForm()">送信する</button>
+  </form>
+</div>
+<div class="card" id="result">
+  <h1>ご回答ありがとうございます</h1>
+  <p class="lead" id="resultLead">日程のご予約は、下記のリンクからお願いいたします。</p>
+  <div id="links"></div>
+</div>
+<script>
+  var LIFF_ID = '2006531293-2CwbWHFX';
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbxKZbuulz6LRVoRCpY1DOuleGuvgJH2JXSNRnehA87CdhIPs3d4iooWjav1hsij7Hzc/exec';
+  var TIMEREX = {
+    '大石': 'https://timerex.net/s/h.oishi_70d5/7594ec56',
+    '米井': 'https://timerex.net/s/analogpr_ae6d/edc70a0b',
+    '小池伽宗': 'https://timerex.net/s/k.koike_6e3d/e132f0c0',
+    '池田': 'https://timerex.net/s/analogpr_ce6c/c3341f4e',
+    '小池真由': 'https://timerex.net/s/m.koike_ae29_fd10/dd34d05c'
+  };
+  var profile = { userId: '', displayName: '' };
+  window.onload = function() {
+    if (typeof liff !== 'undefined') {
+      liff.init({ liffId: LIFF_ID }).then(function() {
+        if (liff.isLoggedIn()) {
+          return liff.getProfile().then(function(p) {
+            profile.userId = p.userId || '';
+            profile.displayName = p.displayName || '';
+          });
+        }
+      }).catch(function(e) { /* LINE外からの利用時はそのまま送信可能 */ });
+    }
+  };
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function submitForm() {
+    var topics = [];
+    var boxes = document.querySelectorAll('.topic');
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) topics.push(boxes[i].value);
+    var diag = '';
+    var radios = document.getElementsByName('diag');
+    for (var j = 0; j < radios.length; j++) if (radios[j].checked) diag = radios[j].value;
+    var err = document.getElementById('err');
+    if (!val('company') || !val('name') || !val('email') || topics.length === 0 || !diag) {
+      err.textContent = '必須項目をすべて入力してください。';
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+    var btn = document.getElementById('btn');
+    btn.disabled = true;
+    btn.textContent = '送信中…';
+    var data = {
+      type: 'consult',
+      userId: profile.userId,
+      displayName: profile.displayName,
+      company: val('company'),
+      name: val('name'),
+      email: val('email'),
+      topics: topics,
+      note: val('note'),
+      diag: diag,
+      pref: val('pref')
+    };
+    fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    }).then(function() {
+      showResult(data.pref);
+    }).catch(function(e) {
+      btn.disabled = false;
+      btn.textContent = '送信する';
+      err.textContent = '送信に失敗しました。もう一度お試しください。';
+      err.style.display = 'block';
+    });
+  }
+  function showResult(pref) {
+    document.getElementById('formCard').style.display = 'none';
+    var lead = document.getElementById('resultLead');
+    var links = [];
+    if (pref && TIMEREX[pref]) {
+      lead.textContent = '日程のご予約は、下記のリンクからお願いいたします（担当：' + pref + '）。';
+      links = [{ label: pref + 'の予約ページへ', url: TIMEREX[pref] }];
+    } else {
+      lead.textContent = '日程のご予約は、下記のリンクからお願いいたします。大石・米井のどちらか空いている方からお選びください。';
+      links = [
+        { label: '大石の予約ページへ', url: TIMEREX['大石'] },
+        { label: '米井の予約ページへ', url: TIMEREX['米井'] }
+      ];
+    }
+    var box = document.getElementById('links');
+    for (var i = 0; i < links.length; i++) {
+      var a = document.createElement('a');
+      a.className = 'book';
+      a.textContent = links[i].label;
+      a.href = links[i].url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      box.appendChild(a);
+    }
+    document.getElementById('result').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
