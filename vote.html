@@ -24,10 +24,32 @@
   button.submit:disabled { background: #94a3b8; }
   .err { color: #dc2626; font-size: 13px; margin-top: 10px; display: none; }
   #result { display: none; }
+
+  #gateCard, #loadingCard { text-align: center; }
+  a.addBtn {
+    display: block; width: 100%; box-sizing: border-box; margin-top: 20px; padding: 14px;
+    font-size: 16px; font-weight: bold; color: #fff; background: #06c755;
+    border: none; border-radius: 10px; text-decoration: none;
+  }
+  button.recheck {
+    width: 100%; margin-top: 12px; padding: 14px; font-size: 15px; font-weight: bold;
+    color: #1f2937; background: #fff; border: 2px solid #06c755; border-radius: 10px;
+  }
 </style>
 </head>
 <body>
-<div class="card" id="formCard">
+
+<div class="card" id="loadingCard">
+  <h1>確認中です</h1>
+  <p class="lead">公式LINEの友だち追加状況を確認しています。</p>
+</div>
+<div class="card" id="gateCard" style="display:none;">
+  <h1>公式LINEの友だち追加が必要です</h1>
+  <p class="lead">投票には、アナログPR公式LINEの友だち追加をお願いしています。下のボタンから追加したあと、この画面に戻って「追加しました」を押してください。</p>
+  <a class="addBtn" href="https://line.me/R/ti/p/@060jrpem">公式LINEを追加する</a>
+  <button class="recheck" onclick="location.reload()">追加しました。再確認する</button>
+</div>
+<div class="card" id="formCard" style="display:none;">
   <h1>ピッチ大会 投票フォーム</h1>
   <p class="lead">学生×経営者交流会「Future Leaders Summit」ピッチ大会の投票フォームです。投票は1人1回までです。</p>
   <form id="f" onsubmit="return false;">
@@ -54,18 +76,35 @@
       l.innerHTML = '<input type="radio" name="choice" value="' + v + '">' + v;
       box.appendChild(l);
     });
-    if (typeof liff !== 'undefined') {
-      liff.init({ liffId: LIFF_ID }).then(function() {
-        if (liff.isLoggedIn()) {
-          return liff.getProfile().then(function(p) {
-            profile.userId = p.userId || '';
-            profile.displayName = p.displayName || '';
-          });
-        }
-      }).catch(function(e) { /* LINE外からの利用時はそのまま送信可能 */ });
-    }
+    checkFriendship();
   };
+
+  var isFriend = false;
+  function showGate() {
+    var l = document.getElementById('loadingCard'); if (l) l.style.display = 'none';
+    var f = document.getElementById('formCard'); if (f) f.style.display = 'none';
+    var g = document.getElementById('gateCard'); if (g) g.style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  function showForm() {
+    var l = document.getElementById('loadingCard'); if (l) l.style.display = 'none';
+    var g = document.getElementById('gateCard'); if (g) g.style.display = 'none';
+    var f = document.getElementById('formCard'); if (f) f.style.display = 'block';
+  }
+  function checkFriendship() {
+    if (typeof liff === 'undefined') { showGate(); return; }
+    liff.init({ liffId: LIFF_ID }).then(function() {
+      if (!liff.isLoggedIn()) { liff.login(); return; }
+      return Promise.all([liff.getProfile(), liff.getFriendship()]).then(function(rs) {
+        profile.userId = rs[0].userId || '';
+        profile.displayName = rs[0].displayName || '';
+        if (rs[1] && rs[1].friendFlag) { isFriend = true; showForm(); }
+        else { showGate(); }
+      });
+    }).catch(function(e) { showGate(); });
+  }
   function submitForm() {
+    if (!isFriend) { showGate(); return; }
     var err = document.getElementById('err');
     var choice = '';
     var rs = document.getElementsByName('choice');
