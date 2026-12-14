@@ -16,7 +16,8 @@ a.sub{background:#fff;color:#121830;border:2px solid #121830}</style></head><bod
 <a class="btn sub" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//analogpr.github.io/line-consult/share-pr-TRNB.html">Facebookでシェア</a>
 <a class="btn sub" href="https://social-plugins.line.me/lineit/share?url=https%3A//analogpr.github.io/line-consult/share-pr-TRNB.html">LINEでシェア</a>
 <a class="btn sub" href="#" id="copyBtn">リンクをコピー</a>
-<a class="btn" href="https://line.me/R/ti/p/@060jrpem">公式LINEで診断する</a>
+<a class="btn" id="diagBtn" href="https://line.me/R/ti/p/@060jrpem">公式LINEで診断する</a>
+<script>var ref=new URLSearchParams(location.search).get("ref");if(ref){document.getElementById("diagBtn").href="https://liff.line.me/2006531293-nkAWc5A0?ref="+encodeURIComponent(ref);}</script>
 <script>document.getElementById('shareBtn').addEventListener('click',function(e){e.preventDefault();if(navigator.share){navigator.share({title:'PRタイプ診断「選ばれ続ける老舗タイプ」｜アナログPR公式LINE',url:'https://analogpr.github.io/line-consult/share-pr-TRNB.html'}).catch(function(){});}else{alert('このブラウザでは共有メニューを開けません。下のボタンからシェアしてください。');}});</script>
 <script>document.getElementById('copyBtn').addEventListener('click',function(e){e.preventDefault();var u='https://analogpr.github.io/line-consult/share-pr-TRNB.html';if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){document.getElementById('copyBtn').textContent='コピーしました';});}else{prompt('リンクをコピーしてください',u);}});</script>
 </body></html>
