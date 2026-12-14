@@ -144,6 +144,7 @@ var g = document.getElementById('gateCard'); if (g) g.style.display = 'block';
 window.scrollTo(0, 0);
 }
 var PROFILE_MODE = new URLSearchParams(location.search).get('profile');
+var REF_CODE = new URLSearchParams(location.search).get('ref');
 function showForm() {
 if (PROFILE_MODE) {
   var l=document.getElementById('loadingCard'); if(l) l.style.display='none';
@@ -163,7 +164,14 @@ if (!liff.isLoggedIn()) { liff.login(); return;}
 return Promise.all([liff.getProfile(), liff.getFriendship()]).then(function(rs) {
 profile.userId = rs[0].userId || '';
 profile.displayName = rs[0].displayName || '';
-if (rs[1] && rs[1].friendFlag) { isFriend = true; showForm();}
+if (rs[1] && rs[1].friendFlag) { isFriend = true;
+  if (REF_CODE) {
+    fetch(GAS_URL,{method:'POST',body:JSON.stringify({type:'referralLink',userId:profile.userId,code:REF_CODE})}).then(function(){
+      document.getElementById('loadingCard').innerHTML='<h1>ありがとうございます</h1><p class="lead">LINEのトーク画面に戻って、診断をお楽しみください。</p>';
+      setTimeout(function(){ if(liff.closeWindow) liff.closeWindow(); },1500);
+    });
+  } else showForm();
+}
 else { showGate();}
 });
 }).catch(function(e) { showGate();});
