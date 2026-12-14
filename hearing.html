@@ -91,6 +91,22 @@ color: #1f2937; background: #fff; border: 2px solid #06c755; border-radius: 10px
 <button class="submit" id="btn" onclick="submitForm()">送信する</button>
 </form>
 </div>
+
+<div class="card" id="profileCard" style="display:none;">
+<h1 id="profileTitle">プロフィール</h1>
+<p class="lead">よろしければ教えてください。まとめて入力できます。空欄のまま送信もできます。</p>
+<form onsubmit="return false;">
+<label class="title" id="pf1Label">社名</label>
+<input type="text" id="pf1">
+<label class="title" id="pf2Label">役職</label>
+<input type="text" id="pf2">
+<label class="title">お名前</label>
+<input type="text" id="pf3">
+<div class="err" id="perr"></div>
+<button class="submit" id="pbtn" onclick="submitProfile()">送信して診断をはじめる</button>
+<button class="recheck" onclick="submitProfile(true)">スキップして診断をはじめる</button>
+</form>
+</div>
 <div class="card" id="result">
 <h1>ご回答ありがとうございました</h1>
 <p class="lead">ヒアリングシートを受け付けました。内容を確認のうえ、取材の日程調整について改めてご案内いたします。</p>
@@ -127,7 +143,15 @@ var f = document.getElementById('formCard'); if (f) f.style.display = 'none';
 var g = document.getElementById('gateCard'); if (g) g.style.display = 'block';
 window.scrollTo(0, 0);
 }
+var PROFILE_MODE = new URLSearchParams(location.search).get('profile');
 function showForm() {
+if (PROFILE_MODE) {
+  var l=document.getElementById('loadingCard'); if(l) l.style.display='none';
+  var g=document.getElementById('gateCard'); if(g) g.style.display='none';
+  if (PROFILE_MODE==='st') { document.getElementById('pf1Label').textContent='団体名（または学校名）'; document.getElementById('pf2Label').textContent='学年'; }
+  document.getElementById('profileCard').style.display='block';
+  return;
+}
 var l = document.getElementById('loadingCard'); if (l) l.style.display = 'none';
 var g = document.getElementById('gateCard'); if (g) g.style.display = 'none';
 var f = document.getElementById('formCard'); if (f) f.style.display = 'block';
@@ -149,6 +173,18 @@ function radioVal(name) {
 var rs = document.getElementsByName(name);
 for (var i = 0; i < rs.length; i++) if (rs[i].checked) return rs[i].value;
 return '';
+}
+function submitProfile(skip) {
+var btn=document.getElementById('pbtn'); btn.disabled=true;
+var data={ type:'profile', userId:profile.userId, displayName:profile.displayName, kind:PROFILE_MODE,
+  field1: skip?'':val('pf1'), field2: skip?'':val('pf2'), field3: skip?'':val('pf3') };
+fetch(GAS_URL,{method:'POST',body:JSON.stringify(data)}).then(function(){
+  document.getElementById('profileCard').style.display='none';
+  var r=document.getElementById('result');
+  r.innerHTML='<h1>ありがとうございました</h1><p class="lead">LINEのトーク画面に戻ると、診断がはじまります。</p>';
+  r.style.display='block';
+  setTimeout(function(){ if (typeof liff!=='undefined' && liff.closeWindow) liff.closeWindow(); },1500);
+}).catch(function(){ btn.disabled=false; var e=document.getElementById('perr'); e.textContent='送信できませんでした。もう一度お試しください。'; e.style.display='block'; });
 }
 function submitForm() {
 if (!isFriend) { showGate(); return;}
