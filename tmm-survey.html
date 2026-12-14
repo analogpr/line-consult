@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「すご腕の無名を、有名に。」テレビ出演×YouTube広告で“信用”を売上に変えるTMMセミナー | 株式会社アナログPR</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  body { font-family: sans-serif; margin: 0; padding: 16px; color: #1f2937; background: #f8fafc; }
+  h1 { font-size: 20px; margin: 8px 0 4px; line-height: 1.5; }
+  h2.section { font-size: 17px; margin: 28px 0 4px; padding-top: 18px; border-top: 2px solid #e2e8f0; }
+  p.lead { font-size: 13px; color: #475569; margin: 0 0 16px; line-height: 1.6; }
+  p.qdesc { font-size: 12px; color: #64748b; margin: 0 0 6px; line-height: 1.6; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); max-width: 640px; margin: 0 auto; }
+  .q { padding: 4px 8px; margin: 0 -8px; border-radius: 8px; }
+  .q.missing { background: #fef2f2; outline: 1px solid #fca5a5; }
+  label.title { display: block; font-weight: bold; font-size: 14px; margin: 18px 0 6px; line-height: 1.6; }
+  .req { color: #dc2626; font-size: 11px; margin-left: 4px; }
+  input[type=text], input[type=tel], input[type=email], input[type=datetime-local], textarea {
+    width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px;
+    border: 1px solid #cbd5e1; border-radius: 8px; background: #fff;
+  }
+  textarea { min-height: 72px; }
+  .other-text { margin-top: 6px; }
+  .check, .radio { display: block; font-size: 14px; padding: 6px 0; line-height: 1.5; }
+  .check input, .radio input { margin-right: 8px; transform: scale(1.2); }
+  .scale { display: flex; justify-content: space-between; padding: 6px 4px; }
+  .scale-opt { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 15px; }
+  .scale-opt input { transform: scale(1.4); }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: #475569; gap: 12px; }
+  button.submit {
+    width: 100%; margin-top: 20px; padding: 14px; font-size: 16px; font-weight: bold;
+    color: #fff; background: #06c755; border: none; border-radius: 10px;
+  }
+  button.submit:disabled { background: #94a3b8; }
+  .err { color: #dc2626; font-size: 13px; margin-top: 10px; display: none; line-height: 1.7; white-space: pre-line; }
+  #result { display: none; }
+  #gateCard, #loadingCard { text-align: center; }
+  a.addBtn {
+    display: block; width: 100%; box-sizing: border-box; margin-top: 20px; padding: 14px;
+    font-size: 16px; font-weight: bold; color: #fff; background: #06c755;
+    border: none; border-radius: 10px; text-decoration: none;
+  }
+  button.recheck {
+    width: 100%; margin-top: 12px; padding: 14px; font-size: 15px; font-weight: bold;
+    color: #1f2937; background: #fff; border: 2px solid #06c755; border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="loadingCard">
+  <h1>確認中です</h1>
+  <p class="lead">公式LINEの友だち追加状況を確認しています。</p>
+</div>
+<div class="card" id="gateCard" style="display:none;">
+  <h1>公式LINEの友だち追加が必要です</h1>
+  <p class="lead">アンケート回答には、アナログPR公式LINEの友だち追加をお願いしています。下のボタンから追加したあと、この画面に戻って「追加しました」を押してください。</p>
+  <a class="addBtn" href="https://line.me/R/ti/p/@060jrpem">公式LINEを追加する</a>
+  <button class="recheck" onclick="location.reload()">追加しました。再確認する</button>
+</div>
+<div class="card" id="formCard" style="display:none;">
+  <h1>「すご腕の無名を、有名に。」テレビ出演×YouTube広告で“信用”を売上に変えるTMMセミナー</h1>
+  <p class="lead">ご視聴ありがとうございました。<br>
+今後のご案内のため、2〜3分のアンケートにご協力ください。<br>
+資料・事例・費用は一律送付せず、個別相談の中で貴社の状況に合わせてご案内します。<br>
+なお、個別相談のご連絡は公式LINEから行います。<br>
+<br>
+※TMM＝テレビメディアマーケティング。</p>
+  <form id="f" onsubmit="return false;">
+  <div class="q" id="q-company">
+    <label class="title">社名<span class="req">必須</span></label>
+    <input type="text" id="company">
+  </div>
+  <div class="q" id="q-name">
+    <label class="title">氏名<span class="req">必須</span></label>
+    <input type="text" id="name">
+  </div>
+  <div class="q" id="q-role">
+    <label class="title">役職<span class="req">必須</span></label>
+    <label class="radio"><input type="radio" name="role" value="代表取締役／社長">代表取締役／社長</label>
+    <label class="radio"><input type="radio" name="role" value="取締役／役員">取締役／役員</label>
+    <label class="radio"><input type="radio" name="role" value="部長">部長</label>
+    <label class="radio"><input type="radio" name="role" value="課長／マネージャー">課長／マネージャー</label>
+    <label class="radio"><input type="radio" name="role" value="一般社員">一般社員</label>
+    <label class="radio"><input type="radio" name="role" value="個人事業主">個人事業主</label>
+    <label class="radio"><input type="radio" name="role" value="その他">その他（自由記述）</label>
+    <input type="text" class="other-text" id="roleOther" placeholder="その他（具体的に）" style="display:none;">
+  </div>
+  <div class="q" id="q-email">
+    <label class="title">メールアドレス<span class="req">必須</span></label>
+    <input type="email" id="email">
+  </div>
+  <div class="q" id="q-phone">
+    <label class="title">電話番号<span class="req">必須</span></label>
+    <input type="tel" id="phone">
+  </div>
+  <div class="q" id="q-homepageUrl">
+    <label class="title">会社ホームページURL<span class="req">必須</span></label>
+    <p class="qdesc">事前に事業内容を確認させていただきます。</p>
+    <input type="text" id="homepageUrl">
+  </div>
+  <div class="q" id="q-industry">
+    <label class="title">業種<span class="req">必須</span></label>
+    <label class="radio"><input type="radio" name="industry" value="講座・スクール・教育">講座・スクール・教育</label>
+    <label class="radio"><input type="radio" name="industry" value="コンサルティング">コンサルティング</label>
+    <label class="radio"><input type="radio" name="industry" value="コーチング・カウンセリング">コーチング・カウンセリング</label>
+    <label class="radio"><input type="radio" name="industry" value="士業（法律・税務・労務など）">士業（法律・税務・労務など）</label>
+    <label class="radio"><input type="radio" name="industry" value="医療・歯科・美容クリニック">医療・歯科・美容クリニック</label>
+    <label class="radio"><input type="radio" name="industry" value="健康食品・化粧品・美容商材">健康食品・化粧品・美容商材</label>
+    <label class="radio"><input type="radio" name="industry" value="自動車販売・整備">自動車販売・整備</label>
+    <label class="radio"><input type="radio" name="industry" value="不動産・不動産投資">不動産・不動産投資</label>
+    <label class="radio"><input type="radio" name="industry" value="民泊・宿泊・フランチャイズ">民泊・宿泊・フランチャイズ</label>
+    <label class="radio"><input type="radio" name="industry" value="YouTuber・メディア・クリエイター">YouTuber・メディア・クリエイター</label>
+    <label class="radio"><input type="radio" name="industry" value="人材サービス">人材サービス</label>
+    <label class="radio"><input type="radio" name="industry" value="金融・保険">金融・保険</label>
+    <label class="radio"><input type="radio" name="industry" value="IT・SaaSサービス">IT・SaaSサービス</label>
+    <label class="radio"><input type="radio" name="industry" value="EC・通販">EC・通販</label>
+    <label class="radio"><input type="radio" name="industry" value="小売・飲食・店舗">小売・飲食・店舗</label>
+    <label class="radio"><input type="radio" name="industry" value="製造・建設">製造・建設</label>
+    <label class="radio"><input type="radio" name="industry" value="その他">その他（自由記述）</label>
+    <input type="text" class="other-text" id="industryOther" placeholder="その他（具体的に）" style="display:none;">
+  </div>
+  <h2 class="section">1. セミナーの感想</h2>
+  <p class="lead">本日のセミナーの感想をお聞かせください。</p>
+  <div class="q" id="q-viewingMethod">
+    <label class="title">視聴方法を教えてください<span class="req">必須</span></label>
+    <label class="radio"><input type="radio" name="viewingMethod" value="リアルタイムで視聴した">リアルタイムで視聴した</label>
+    <label class="radio"><input type="radio" name="viewingMethod" value="アーカイブで視聴した">アーカイブで視聴した</label>
+    <label class="radio"><input type="radio" name="viewingMethod" value="一部のみ視聴した">一部のみ視聴した</label>
+  </div>
+  <div class="q" id="q-contentRating">
+    <label class="title">本日の内容はいかがでしたか？<span class="req">必須</span></label>
+    <div class="scale">
+      <label class="scale-opt"><input type="radio" name="contentRating" value="1"><span>1</span></label>
+      <label class="scale-opt"><input type="radio" name="contentRating" value="2"><span>2</span></label>
+      <label class="scale-opt"><input type="radio" name="contentRating" value="3"><span>3</span></label>
+      <label class="scale-opt"><input type="radio" name="contentRating" value="4"><span>4</span></label>
+      <label class="scale-opt"><input type="radio" name="contentRating" value="5"><span>5</span></label>
+    </div>
+    <div class="scale-labels"><span>1＝あまり参考にならなかった</span><span>5＝とても参考になった</span></div>
+  </div>
+  <div class="q" id="q-usefulPoints">
+    <label class="title">特に参考になった点はどれですか？（複数選択可）</label>
+    <label class="check"><input type="checkbox" class="usefulPoints" value="PRの考え方">PRの考え方</label>
+    <label class="check"><input type="checkbox" class="usefulPoints" value="テレビ出演による信用づくり">テレビ出演による信用づくり</label>
+    <label class="check"><input type="checkbox" class="usefulPoints" value="YouTube広告">YouTube広告</label>
+    <label class="check"><input type="checkbox" class="usefulPoints" value="リスト獲得の事例">リスト獲得の事例</label>
+    <label class="check"><input type="checkbox" class="usefulPoints" value="特別オファー">特別オファー</label>
+    <label class="check"><input type="checkbox" class="usefulPoints" value="質疑応答">質疑応答</label>
+    <label class="check"><input type="checkbox" class="usefulPoints" value="特になし">特になし</label>
+    <label class="check"><input type="checkbox" class="usefulPoints" value="その他">その他（自由記述）</label>
+    <input type="text" class="other-text" id="usefulPointsOther" placeholder="その他（具体的に）" style="display:none;">
+  </div>
+  <div class="q" id="q-impressions">
+    <label class="title">印象に残った点、もっと聞きたかった点があれば教えてください</label>
+    <textarea id="impressions"></textarea>
+  </div>
+  <h2 class="section">2. 現在の課題と関心</h2>
+  <p class="lead">現在の集客・広告・PRの状況について教えてください。</p>
+  <div class="q" id="q-currentIssues">
+    <label class="title">現在の課題・関心に当てはまるものを教えてください（複数選択可）<span class="req">必須</span></label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="広告審査が通りにくい">広告審査が通りにくい</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="広告のCPAが合わない">広告のCPAが合わない</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="認知をもっと拡大したい">認知をもっと拡大したい</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="見込み客・LINE登録などのリストを増やしたい">見込み客・LINE登録などのリストを増やしたい</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="第三者メディアへの露出実績を増やしたい">第三者メディアへの露出実績を増やしたい</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="広告費をかけても成果が出ない">広告費をかけても成果が出ない</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="ホームページやLPの反応が悪い">ホームページやLPの反応が悪い</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="代表者・会社の信用・ブランディングを強化したい">代表者・会社の信用・ブランディングを強化したい</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="高単価商品の信用・成約率を上げたい">高単価商品の信用・成約率を上げたい</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="何から始めればいいかわからない">何から始めればいいかわからない</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="特に困っていない">特に困っていない</label>
+    <label class="check"><input type="checkbox" class="currentIssues" value="その他">その他（自由記述）</label>
+    <input type="text" class="other-text" id="currentIssuesOther" placeholder="その他（具体的に）" style="display:none;">
+  </div>
+  <div class="q" id="q-webAds">
+    <label class="title">現在、Web広告を運用していますか？<span class="req">必須</span></label>
+    <label class="radio"><input type="radio" name="webAds" value="運用中">運用中</label>
+    <label class="radio"><input type="radio" name="webAds" value="過去に運用していたが、現在は停止している">過去に運用していたが、現在は停止している</label>
+    <label class="radio"><input type="radio" name="webAds" value="これから検討したい">これから検討したい</label>
+    <label class="radio"><input type="radio" name="webAds" value="運用していない">運用していない</label>
+  </div>
+  <div class="q" id="q-prActivity">
+    <label class="title">現在、PR活動を行っていますか？<span class="req">必須</span></label>
+    <label class="radio"><input type="radio" name="prActivity" value="継続的に行っている">継続的に行っている</label>
+    <label class="radio"><input type="radio" name="prActivity" value="単発で行ったことがある">単発で行ったことがある</label>
+    <label class="radio"><input type="radio" name="prActivity" value="行っていないが、今後検討したい">行っていないが、今後検討したい</label>
+    <label class="radio"><input type="radio" name="prActivity" value="行っておらず、予定もない">行っておらず、予定もない</label>
+  </div>
+  <div class="q" id="q-pressRelease">
+    <label class="title">プレスリリースを配信していますか？<span class="req">必須</span></label>
+    <label class="radio"><input type="radio" name="pressRelease" value="定期的に配信している">定期的に配信している</label>
+    <label class="radio"><input type="radio" name="pressRelease" value="過去に配信したことがある">過去に配信したことがある</label>
+    <label class="radio"><input type="radio" name="pressRelease" value="まだ配信していないが、これから検討したい">まだ配信していないが、これから検討したい</label>
+    <label class="radio"><input type="radio" name="pressRelease" value="配信しておらず、予定もない">配信しておらず、予定もない</label>
+  </div>
+  <div class="q" id="q-productStatus">
+    <label class="title">販売中・提供中の商品／コンテンツはありますか？<span class="req">必須</span></label>
+    <label class="radio"><input type="radio" name="productStatus" value="ある（販売中）">ある（販売中）</label>
+    <label class="radio"><input type="radio" name="productStatus" value="開発・準備中">開発・準備中</label>
+    <label class="radio"><input type="radio" name="productStatus" value="これから作りたい">これから作りたい</label>
+    <label class="radio"><input type="radio" name="productStatus" value="ない">ない</label>
+  </div>
+  <div class="q" id="q-prGoal">
+    <label class="title">PRで最も実現したいことは何ですか？<span class="req">必須</span></label>
+    <label class="radio"><input type="radio" name="prGoal" value="新規顧客・リスト獲得">新規顧客・リスト獲得</label>
+    <label class="radio"><input type="radio" name="prGoal" value="認知・信用づくり">認知・信用づくり</label>
+    <label class="radio"><input type="radio" name="prGoal" value="採用">採用</label>
+    <label class="radio"><input type="radio" name="prGoal" value="海外進出">海外進出</label>
+    <label class="radio"><input type="radio" name="prGoal" value="ブランディング">ブランディング</label>
+    <label class="radio"><input type="radio" name="prGoal" value="その他">その他（自由記述）</label>
+    <input type="text" class="other-text" id="prGoalOther" placeholder="その他（具体的に）" style="display:none;">
+  </div>
+  <h2 class="section">3. サービスへのご関心</h2>
+  <p class="lead">TMMとFuture Leaders Voice2へのご関心について教えてください。</p>
+  <div class="q" id="q-interestedService">
+    <label class="title">ご興味のある商材を教えてください<span class="req">必須</span></label>
+    <label class="radio"><input type="radio" name="interestedService" value="TMM">TMM</label>
+    <label class="radio"><input type="radio" name="interestedService" value="Future Leaders Voice2">Future Leaders Voice2</label>
+    <label class="radio"><input type="radio" name="interestedService" value="両方">両方</label>
+    <label class="radio"><input type="radio" name="interestedService" value="まだ決めていない">まだ決めていない</label>
+  </div>
+  <h2 class="section">4. 個別相談のお申し込み</h2>
+  <div class="q" id="q-consultType">
+    <label class="title">個別相談のお申し込み種別を教えてください<span class="req">必須</span></label>
+    <p class="qdesc">AI導入補助金・助成金をご希望の方は、原則12月16日〜21日の個別相談です。</p>
+    <label class="radio"><input type="radio" name="consultType" value="AI導入補助金・助成金ご希望の方">AI導入補助金・助成金ご希望の方</label>
+    <label class="radio"><input type="radio" name="consultType" value="本日のセミナーを聞いて興味を持った方の個別相談">本日のセミナーを聞いて興味を持った方の個別相談</label>
+    <label class="radio"><input type="radio" name="consultType" value="個別相談は希望しない">個別相談は希望しない</label>
+  </div>
+  <div id="aiSection" style="display:none;">
+  <h2 class="section">AI導入補助金・助成金ご希望の方</h2>
+  <p class="lead">締切が12月22日のため、原則12月16日（水）〜21日（月）の範囲で、第1〜第3希望日時を選択してください。
+同じ日時は選ばないでください。</p>
+  <div class="q" id="q-aiFirstChoice">
+    <label class="title">第1希望日時<span class="req">必須</span></label>
+    <input type="datetime-local" id="aiFirstChoice" min="2026-12-16T00:00" max="2026-12-21T23:59">
+  </div>
+  <div class="q" id="q-aiSecondChoice">
+    <label class="title">第2希望日時<span class="req">必須</span></label>
+    <input type="datetime-local" id="aiSecondChoice" min="2026-12-16T00:00" max="2026-12-21T23:59">
+  </div>
+  <div class="q" id="q-aiThirdChoice">
+    <label class="title">第3希望日時<span class="req">必須</span></label>
+    <input type="datetime-local" id="aiThirdChoice" min="2026-12-16T00:00" max="2026-12-21T23:59">
+  </div>
+  <div class="q" id="q-aiConsultNote">
+    <label class="title">個別相談で聞きたいことがあれば教えてください（任意）</label>
+    <textarea id="aiConsultNote"></textarea>
+  </div>
+  </div>
+  <div id="tmmSection" style="display:none;">
+  <h2 class="section">本日のセミナーを聞いて興味を持った方の個別相談</h2>
+  <p class="lead">第1〜第3希望日時を選択してください。</p>
+  <div class="q" id="q-tmmFirstChoice">
+    <label class="title">第1希望日時<span class="req">必須</span></label>
+    <input type="datetime-local" id="tmmFirstChoice">
+  </div>
+  <div class="q" id="q-tmmSecondChoice">
+    <label class="title">第2希望日時<span class="req">必須</span></label>
+    <input type="datetime-local" id="tmmSecondChoice">
+  </div>
+  <div class="q" id="q-tmmThirdChoice">
+    <label class="title">第3希望日時<span class="req">必須</span></label>
+    <input type="datetime-local" id="tmmThirdChoice">
+  </div>
+  <div class="q" id="q-tmmConsultNote">
+    <label class="title">個別相談で聞きたいことがあれば教えてください（任意）</label>
+    <textarea id="tmmConsultNote"></textarea>
+  </div>
+  </div>
+    <div class="err" id="err"></div>
+    <button class="submit" id="btn" onclick="submitForm()">送信する</button>
+  </form>
+</div>
+<div class="card" id="result">
+  <h1>ご回答ありがとうございました</h1>
+  <p class="lead">アンケートを受け付けました。本日はご視聴ありがとうございました。</p>
+  <p class="lead" id="resultConsultNote" style="display:none;">個別相談のお申し込みも受け付けました。個別相談のご連絡は公式LINEから行いますので、トーク画面をご確認ください。</p>
+</div>
+<script>
+  var LIFF_ID = '2006531293-OYGxpV8a';
+  var GAS_URL = 'https://script.google.com/macros/s/AKfycbxKZbuulz6LRVoRCpY1DOuleGuvgJH2JXSNRnehA87CdhIPs3d4iooWjav1hsij7Hzc/exec';
+  var AI_CONSULT = 'AI導入補助金・助成金ご希望の方';
+  var TMM_CONSULT = '本日のセミナーを聞いて興味を持った方の個別相談';
+  var profile = { userId: '', displayName: '' };
+  var isFriend = false;
+
+  window.onload = function() {
+    bindToggles();
+    checkFriendship();
+  };
+  function showGate() {
+    var l = document.getElementById('loadingCard'); if (l) l.style.display = 'none';
+    var f = document.getElementById('formCard'); if (f) f.style.display = 'none';
+    var g = document.getElementById('gateCard'); if (g) g.style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+  function showForm() {
+    var l = document.getElementById('loadingCard'); if (l) l.style.display = 'none';
+    var g = document.getElementById('gateCard'); if (g) g.style.display = 'none';
+    var f = document.getElementById('formCard'); if (f) f.style.display = 'block';
+  }
+  function checkFriendship() {
+    if (typeof liff === 'undefined') { showGate(); return; }
+    liff.init({ liffId: LIFF_ID }).then(function() {
+      if (!liff.isLoggedIn()) { liff.login(); return; }
+      return Promise.all([liff.getProfile(), liff.getFriendship()]).then(function(rs) {
+        profile.userId = rs[0].userId || '';
+        profile.displayName = rs[0].displayName || '';
+        if (rs[1] && rs[1].friendFlag) { isFriend = true; showForm(); }
+        else { showGate(); }
+      });
+    }).catch(function(e) { showGate(); });
+  }
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function radioVal(name) {
+    var rs = document.getElementsByName(name);
+    for (var i = 0; i < rs.length; i++) if (rs[i].checked) return rs[i].value;
+    return '';
+  }
+  function checkVals(cls) {
+    var out = [], other = false;
+    var bs = document.querySelectorAll('.' + cls);
+    for (var i = 0; i < bs.length; i++) {
+      if (!bs[i].checked) continue;
+      if (bs[i].value === 'その他') other = true; else out.push(bs[i].value);
+    }
+    return { values: out, other: other };
+  }
+  function toggleOther(show, id) {
+    document.getElementById(id).style.display = show ? 'block' : 'none';
+  }
+  function bindToggles() {
+    var radioOthers = [['role', 'roleOther'], ['industry', 'industryOther'], ['prGoal', 'prGoalOther']];
+    radioOthers.forEach(function(pair) {
+      var rs = document.getElementsByName(pair[0]);
+      for (var i = 0; i < rs.length; i++) {
+        rs[i].addEventListener('change', function() {
+          toggleOther(radioVal(pair[0]) === 'その他', pair[1]);
+        });
+      }
+    });
+    var checkOthers = [['usefulPoints', 'usefulPointsOther'], ['currentIssues', 'currentIssuesOther']];
+    checkOthers.forEach(function(pair) {
+      var bs = document.querySelectorAll('.' + pair[0]);
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].addEventListener('change', function() {
+          toggleOther(checkVals(pair[0]).other, pair[1]);
+        });
+      }
+    });
+    var cs = document.getElementsByName('consultType');
+    for (var j = 0; j < cs.length; j++) {
+      cs[j].addEventListener('change', function() {
+        var v = radioVal('consultType');
+        document.getElementById('aiSection').style.display = (v === AI_CONSULT) ? 'block' : 'none';
+        document.getElementById('tmmSection').style.display = (v === TMM_CONSULT) ? 'block' : 'none';
+      });
+    }
+  }
+  function submitForm() {
+    if (!isFriend) { showGate(); return; }
+    var err = document.getElementById('err');
+    var consultType = radioVal('consultType');
+    var isAi = consultType === AI_CONSULT;
+    var isTmm = consultType === TMM_CONSULT;
+    var useful = checkVals('usefulPoints');
+    var issues = checkVals('currentIssues');
+    var data = {
+      type: 'tmmSurvey', event: '20261215',
+      userId: profile.userId,
+      displayName: profile.displayName,
+      company: val('company'), name: val('name'),
+      role: radioVal('role'), roleOther: radioVal('role') === 'その他' ? val('roleOther') : '',
+      email: val('email'), phone: val('phone'), homepageUrl: val('homepageUrl'),
+      industry: radioVal('industry'), industryOther: radioVal('industry') === 'その他' ? val('industryOther') : '',
+      viewingMethod: radioVal('viewingMethod'), contentRating: radioVal('contentRating'),
+      usefulPoints: useful.values, usefulPointsOther: useful.other ? val('usefulPointsOther') : '',
+      impressions: val('impressions'),
+      currentIssues: issues.values, currentIssuesOther: issues.other ? val('currentIssuesOther') : '',
+      webAds: radioVal('webAds'), prActivity: radioVal('prActivity'),
+      pressRelease: radioVal('pressRelease'), productStatus: radioVal('productStatus'),
+      prGoal: radioVal('prGoal'), prGoalOther: radioVal('prGoal') === 'その他' ? val('prGoalOther') : '',
+      interestedService: radioVal('interestedService'),
+      consultType: consultType,
+      aiFirstChoice: isAi ? val('aiFirstChoice') : '',
+      aiSecondChoice: isAi ? val('aiSecondChoice') : '',
+      aiThirdChoice: isAi ? val('aiThirdChoice') : '',
+      aiConsultNote: isAi ? val('aiConsultNote') : '',
+      tmmFirstChoice: isTmm ? val('tmmFirstChoice') : '',
+      tmmSecondChoice: isTmm ? val('tmmSecondChoice') : '',
+      tmmThirdChoice: isTmm ? val('tmmThirdChoice') : '',
+      tmmConsultNote: isTmm ? val('tmmConsultNote') : ''
+    };
+    var missing = [];
+    var problems = [];
+    function need(cond, qid, label) {
+      var box = document.getElementById('q-' + qid);
+      if (box) box.classList.remove('missing');
+      if (!cond) {
+        missing.push(label);
+        if (box) box.classList.add('missing');
+      }
+    }
+    need(data.company, 'company', '社名');
+    need(data.name, 'name', '氏名');
+    need(data.role, 'role', '役職');
+    if (data.role === 'その他') need(data.roleOther, 'role', '役職（その他・自由記述）');
+    need(data.email, 'email', 'メールアドレス');
+    need(data.phone, 'phone', '電話番号');
+    need(data.homepageUrl, 'homepageUrl', '会社ホームページURL');
+    need(data.industry, 'industry', '業種');
+    if (data.industry === 'その他') need(data.industryOther, 'industry', '業種（その他・自由記述）');
+    need(data.viewingMethod, 'viewingMethod', '視聴方法を教えてください');
+    need(data.contentRating, 'contentRating', '本日の内容はいかがでしたか？');
+    if (useful.other) need(data.usefulPointsOther, 'usefulPoints', '特に参考になった点（その他・自由記述）');
+    need(data.currentIssues.length > 0 || issues.other, 'currentIssues', '現在の課題・関心に当てはまるものを教えてください（複数選択可）');
+    if (issues.other) need(data.currentIssuesOther, 'currentIssues', '現在の課題・関心（その他・自由記述）');
+    need(data.webAds, 'webAds', '現在、Web広告を運用していますか？');
+    need(data.prActivity, 'prActivity', '現在、PR活動を行っていますか？');
+    need(data.pressRelease, 'pressRelease', 'プレスリリースを配信していますか？');
+    need(data.productStatus, 'productStatus', '販売中・提供中の商品／コンテンツはありますか？');
+    need(data.prGoal, 'prGoal', 'PRで最も実現したいことは何ですか？');
+    if (data.prGoal === 'その他') need(data.prGoalOther, 'prGoal', 'PRで最も実現したいこと（その他・自由記述）');
+    need(data.interestedService, 'interestedService', 'ご興味のある商材を教えてください');
+    need(data.consultType, 'consultType', '個別相談のお申し込み種別を教えてください');
+    if (isAi) {
+      need(data.aiFirstChoice, 'aiFirstChoice', 'AI導入補助金・助成金ご希望の方：第1希望日時');
+      need(data.aiSecondChoice, 'aiSecondChoice', 'AI導入補助金・助成金ご希望の方：第2希望日時');
+      need(data.aiThirdChoice, 'aiThirdChoice', 'AI導入補助金・助成金ご希望の方：第3希望日時');
+      var aiDates = [data.aiFirstChoice, data.aiSecondChoice, data.aiThirdChoice].filter(function(v) { return v; });
+      aiDates.forEach(function(v) {
+        if (v < '2026-12-16T00:00' || v > '2026-12-21T23:59') {
+          problems.push('AI導入補助金・助成金ご希望の方の希望日時は、2026年12月16日〜21日の範囲で選択してください。');
+        }
+      });
+      if (aiDates.length === 3 &&
+          (aiDates[0] === aiDates[1] || aiDates[0] === aiDates[2] || aiDates[1] === aiDates[2])) {
+        problems.push('AI導入補助金・助成金ご希望の方の希望日時は、同じ日時を選ばないでください。');
+      }
+    }
+    if (isTmm) {
+      need(data.tmmFirstChoice, 'tmmFirstChoice', '個別相談：第1希望日時');
+      need(data.tmmSecondChoice, 'tmmSecondChoice', '個別相談：第2希望日時');
+      need(data.tmmThirdChoice, 'tmmThirdChoice', '個別相談：第3希望日時');
+      var now = new Date();
+      [data.tmmFirstChoice, data.tmmSecondChoice, data.tmmThirdChoice].forEach(function(v) {
+        if (v && new Date(v) < now) problems.push('個別相談の希望日時は、過去の日時を選ばないでください。');
+      });
+    }
+    problems = problems.filter(function(v, i) { return problems.indexOf(v) === i; });
+    if (missing.length > 0 || problems.length > 0) {
+      var msgs = [];
+      if (missing.length > 0) msgs.push('未入力の必須項目があります：\n・' + missing.join('\n・'));
+      if (problems.length > 0) msgs.push(problems.join('\n'));
+      err.textContent = msgs.join('\n');
+      err.style.display = 'block';
+      var first = document.querySelector('.q.missing');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    err.style.display = 'none';
+    var btn = document.getElementById('btn');
+    btn.disabled = true;
+    btn.textContent = '送信中…';
+    fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    }).then(function() {
+      document.getElementById('formCard').style.display = 'none';
+      if (isAi || isTmm) document.getElementById('resultConsultNote').style.display = 'block';
+      document.getElementById('result').style.display = 'block';
+      window.scrollTo(0, 0);
+    }).catch(function(e) {
+      btn.disabled = false;
+      btn.textContent = '送信する';
+      err.textContent = '送信に失敗しました。もう一度お試しください。';
+      err.style.display = 'block';
+    });
+  }
+</script>
+</body>
+</html>
