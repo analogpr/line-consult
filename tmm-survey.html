@@ -224,26 +224,26 @@
   <h2 class="section">4. 個別相談のお申し込み</h2>
   <div class="q" id="q-consultType">
     <label class="title">個別相談のお申し込み種別を教えてください<span class="req">必須</span></label>
-    <p class="qdesc">AI導入補助金・助成金をご希望の方は、原則12月16日〜21日の個別相談です。</p>
+    <p class="qdesc">AI導入補助金・助成金をご希望の方は、原則12月16日〜18日の個別相談です。</p>
     <label class="radio"><input type="radio" name="consultType" value="AI導入補助金・助成金ご希望の方">AI導入補助金・助成金ご希望の方</label>
     <label class="radio"><input type="radio" name="consultType" value="本日のセミナーを聞いて興味を持った方の個別相談">本日のセミナーを聞いて興味を持った方の個別相談</label>
     <label class="radio"><input type="radio" name="consultType" value="個別相談は希望しない">個別相談は希望しない</label>
   </div>
   <div id="aiSection" style="display:none;">
   <h2 class="section">AI導入補助金・助成金ご希望の方</h2>
-  <p class="lead">締切が12月22日のため、原則12月16日（水）〜21日（月）の範囲で、第1〜第3希望日時を選択してください。
+  <p class="lead">締切が12月22日のため、原則12月16日（水）〜18日（金）の範囲で、第1〜第3希望日時を選択してください。
 同じ日時は選ばないでください。</p>
   <div class="q" id="q-aiFirstChoice">
     <label class="title">第1希望日時<span class="req">必須</span></label>
-    <input type="datetime-local" id="aiFirstChoice" min="2026-12-16T00:00" max="2026-12-21T23:59">
+    <input type="datetime-local" id="aiFirstChoice" min="2026-12-16T00:00" max="2026-12-18T23:59">
   </div>
   <div class="q" id="q-aiSecondChoice">
     <label class="title">第2希望日時<span class="req">必須</span></label>
-    <input type="datetime-local" id="aiSecondChoice" min="2026-12-16T00:00" max="2026-12-21T23:59">
+    <input type="datetime-local" id="aiSecondChoice" min="2026-12-16T00:00" max="2026-12-18T23:59">
   </div>
   <div class="q" id="q-aiThirdChoice">
     <label class="title">第3希望日時<span class="req">必須</span></label>
-    <input type="datetime-local" id="aiThirdChoice" min="2026-12-16T00:00" max="2026-12-21T23:59">
+    <input type="datetime-local" id="aiThirdChoice" min="2026-12-16T00:00" max="2026-12-18T23:59">
   </div>
   <div class="q" id="q-aiConsultNote">
     <label class="title">個別相談で聞きたいことがあれば教えてください（任意）</label>
@@ -432,8 +432,8 @@
       need(data.aiThirdChoice, 'aiThirdChoice', 'AI導入補助金・助成金ご希望の方：第3希望日時');
       var aiDates = [data.aiFirstChoice, data.aiSecondChoice, data.aiThirdChoice].filter(function(v) { return v; });
       aiDates.forEach(function(v) {
-        if (v < '2026-12-16T00:00' || v > '2026-12-21T23:59') {
-          problems.push('AI導入補助金・助成金ご希望の方の希望日時は、2026年12月16日〜21日の範囲で選択してください。');
+        if (v < '2026-12-16T00:00' || v > '2026-12-18T23:59') {
+          problems.push('AI導入補助金・助成金ご希望の方の希望日時は、2026年12月16日〜18日の範囲で選択してください。');
         }
       });
       if (aiDates.length === 3 &&
