@@ -118,7 +118,7 @@
     var btn = document.getElementById('btn');
     btn.disabled = true;
     btn.textContent = '送信中…';
-    var data = { type: 'vote', userId: profile.userId, displayName: profile.displayName, choice: choice };
+    var data = { type: 'vote', event: '20261211', userId: profile.userId, accessToken: (typeof liff!=='undefined' ? liff.getAccessToken() : ''), displayName: profile.displayName, choice: choice };
     fetch(GAS_URL, {
       method: 'POST',
       mode: 'no-cors',

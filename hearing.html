@@ -166,7 +166,7 @@ profile.userId = rs[0].userId || '';
 profile.displayName = rs[0].displayName || '';
 if (rs[1] && rs[1].friendFlag) { isFriend = true;
   if (REF_CODE) {
-    fetch(GAS_URL,{method:'POST',body:JSON.stringify({type:'referralLink',userId:profile.userId,code:REF_CODE})}).then(function(){
+    fetch(GAS_URL,{method:'POST',body:JSON.stringify({type:'referralLink',userId:profile.userId,accessToken:liff.getAccessToken(),code:REF_CODE})}).then(function(){
       document.getElementById('loadingCard').innerHTML='<h1>ありがとうございます</h1><p class="lead">LINEのトーク画面に戻って、診断をお楽しみください。</p>';
       setTimeout(function(){ if(liff.closeWindow) liff.closeWindow(); },1500);
     });
@@ -184,7 +184,7 @@ return '';
 }
 function submitProfile(skip) {
 var btn=document.getElementById('pbtn'); btn.disabled=true;
-var data={ type:'profile', userId:profile.userId, displayName:profile.displayName, kind:PROFILE_MODE,
+var data={ type:'profile', userId:profile.userId, accessToken:(typeof liff!=='undefined'?liff.getAccessToken():''), displayName:profile.displayName, kind:PROFILE_MODE,
   field1: skip?'':val('pf1'), field2: skip?'':val('pf2'), field3: skip?'':val('pf3') };
 fetch(GAS_URL,{method:'POST',body:JSON.stringify(data)}).then(function(){
   document.getElementById('profileCard').style.display='none';
@@ -199,7 +199,7 @@ if (!isFriend) { showGate(); return;}
 var err = document.getElementById('err');
 var data = {
 type: 'hearing',
-userId: profile.userId,
+userId: profile.userId, accessToken: (typeof liff!=='undefined' ? liff.getAccessToken() : ''),
 displayName: profile.displayName,
 company: val('company'), role: val('role'), name: val('name'), furigana: val('furigana'),
 facebook: val('facebook'), business: val('business'), phone: val('phone'), hp: val('hp'),
