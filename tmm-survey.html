@@ -55,7 +55,7 @@
 </div>
 <div class="card" id="gateCard" style="display:none;">
   <h1>公式LINEの友だち追加が必要です</h1>
-  <p class="lead">アンケート回答には、アナログPR公式LINEの友だち追加をお願いしています。下のボタンから追加したあと、この画面に戻って「追加しました」を押してください。</p>
+  <p class="lead">アンケート回答には、アナログPR公式LINEの友だち追加をお願いしています。下のボタンから追加すると、この画面に戻ったときに自動でアンケートが表示されます。</p>
   <a class="addBtn" href="https://line.me/R/ti/p/@060jrpem">公式LINEを追加する</a>
   <button class="recheck" onclick="location.reload()">追加しました。再確認する</button>
 </div>
@@ -302,6 +302,31 @@
     var g = document.getElementById('gateCard'); if (g) g.style.display = 'none';
     var f = document.getElementById('formCard'); if (f) f.style.display = 'block';
   }
+  var friendPollTimer = null;
+  function startFriendPolling() {
+    if (friendPollTimer) return;
+    friendPollTimer = setInterval(function() {
+      if (isFriend || typeof liff === 'undefined') return;
+      liff.getFriendship().then(function(rs) {
+        if (rs && rs.friendFlag) {
+          isFriend = true;
+          clearInterval(friendPollTimer); friendPollTimer = null;
+          liff.getProfile().then(function(p) {
+            profile.userId = p.userId || profile.userId;
+            profile.displayName = p.displayName || profile.displayName;
+          }).catch(function() {});
+          showForm();
+        }
+      }).catch(function() {});
+    }, 2000);
+  }
+  document.addEventListener('visibilitychange', function() {
+    if (!document.hidden && !isFriend && typeof liff !== 'undefined') {
+      liff.getFriendship().then(function(rs) {
+        if (rs && rs.friendFlag) { isFriend = true; showForm(); }
+      }).catch(function() {});
+    }
+  });
   function checkFriendship() {
     if (typeof liff === 'undefined') { showGate(); return; }
     liff.init({ liffId: LIFF_ID }).then(function() {
@@ -310,7 +335,7 @@
         profile.userId = rs[0].userId || '';
         profile.displayName = rs[0].displayName || '';
         if (rs[1] && rs[1].friendFlag) { isFriend = true; showForm(); }
-        else { showGate(); }
+        else { showGate(); startFriendPolling(); }
       });
     }).catch(function(e) { showGate(); });
   }
