@@ -333,6 +333,7 @@
       if (!liff.isLoggedIn()) { liff.login(); return; }
       return Promise.all([liff.getProfile(), liff.getFriendship()]).then(function(rs) {
         profile.userId = rs[0].userId || '';
+        (function(){ try { var q = new URLSearchParams(location.search); var src = q.get('src'); if (!src && q.get('liff.state')) { src = new URLSearchParams(decodeURIComponent(q.get('liff.state')).replace(/^\?/, '')).get('src'); } if (src && profile.userId) { fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ type: 'sourceTag', userId: profile.userId, accessToken: liff.getAccessToken(), src: src }) }); } } catch (e) {} })();
         profile.displayName = rs[0].displayName || '';
         if (rs[1] && rs[1].friendFlag) { isFriend = true; showForm(); }
         else { showGate(); startFriendPolling(); }
