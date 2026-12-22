@@ -1,0 +1,17 @@
+name: Rename flyer
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mv -f "0127_____PR.png" "forval-flyer-0127.png"
+          rm ".github/workflows/rename-flyer.yml"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "フォーバルセミナーチラシ画像を追加"
+          git push origin HEAD:main
