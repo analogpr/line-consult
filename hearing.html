@@ -143,9 +143,14 @@ var f = document.getElementById('formCard'); if (f) f.style.display = 'none';
 var g = document.getElementById('gateCard'); if (g) g.style.display = 'block';
 window.scrollTo(0, 0);
 }
-var PROFILE_MODE = new URLSearchParams(location.search).get('profile');
-var REF_CODE = new URLSearchParams(location.search).get('ref');
-var START_FLOW = (function(){ try { var q=new URLSearchParams(location.search); var v=q.get('start'); if(!v && q.get('liff.state')) v=new URLSearchParams(decodeURIComponent(q.get('liff.state')).replace(/^\?/,'')).get('start'); return v; } catch(e){ return null; } })();
+function qp(name){ try{ var q=new URLSearchParams(location.search); var v=q.get(name);
+ if(!v && q.get('liff.state')){ var st=q.get('liff.state'); var i=st.indexOf('?'); v=new URLSearchParams(i>=0?st.slice(i+1):st).get(name); }
+ if(v){ try{sessionStorage.setItem('qp_'+name,v);}catch(e){} }
+ else { try{v=sessionStorage.getItem('qp_'+name);}catch(e){} }
+ return v; }catch(e){ return null; } }
+var PROFILE_MODE = qp('profile');
+var REF_CODE = qp('ref');
+var START_FLOW = qp('start');
 function showForm() {
 if (PROFILE_MODE) {
   var l=document.getElementById('loadingCard'); if(l) l.style.display='none';
@@ -161,19 +166,19 @@ var f = document.getElementById('formCard'); if (f) f.style.display = 'block';
 function checkFriendship() {
 if (typeof liff === 'undefined') { showGate(); return;}
 liff.init({ liffId: LIFF_ID}).then(function() {
-if (!liff.isLoggedIn()) { liff.login(); return;}
+if (!liff.isLoggedIn()) { liff.login({redirectUri: location.href}); return;}
 return Promise.all([liff.getProfile(), liff.getFriendship()]).then(function(rs) {
 profile.userId = rs[0].userId || '';
-(function(){ try { var q = new URLSearchParams(location.search); var src = q.get('src'); if (!src && q.get('liff.state')) { src = new URLSearchParams(decodeURIComponent(q.get('liff.state')).replace(/^\?/, '')).get('src'); } if (src && profile.userId) { fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ type: 'sourceTag', userId: profile.userId, accessToken: liff.getAccessToken(), src: src }) }); } } catch (e) {} })();
+(function(){ try { var q = new URLSearchParams(location.search); var src = qp('src'); if (src && profile.userId) { fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ type: 'sourceTag', userId: profile.userId, accessToken: liff.getAccessToken(), src: src }) }); } } catch (e) {} })();
 profile.displayName = rs[0].displayName || '';
 if (rs[1] && rs[1].friendFlag) { isFriend = true;
   if (START_FLOW) {
-    fetch(GAS_URL,{method:'POST',body:JSON.stringify({type:'startFlow',userId:profile.userId,accessToken:liff.getAccessToken(),start:START_FLOW})}).then(function(){
+    fetch(GAS_URL,{method:'POST',body:JSON.stringify({type:'startFlow',userId:profile.userId,accessToken:liff.getAccessToken(),start:START_FLOW})}).then(function(){ try{sessionStorage.removeItem('qp_start');}catch(e){}
       document.getElementById('loadingCard').innerHTML='<h1>ありがとうございます</h1><p class="lead">LINEのトーク画面に戻ると、ご案内が届いています。</p>';
       setTimeout(function(){ if(liff.closeWindow) liff.closeWindow(); },1200);
     });
   } else if (REF_CODE) {
-    fetch(GAS_URL,{method:'POST',body:JSON.stringify({type:'referralLink',userId:profile.userId,accessToken:liff.getAccessToken(),code:REF_CODE})}).then(function(){
+    fetch(GAS_URL,{method:'POST',body:JSON.stringify({type:'referralLink',userId:profile.userId,accessToken:liff.getAccessToken(),code:REF_CODE})}).then(function(){ try{sessionStorage.removeItem('qp_ref');}catch(e){}
       document.getElementById('loadingCard').innerHTML='<h1>ありがとうございます</h1><p class="lead">LINEのトーク画面に戻って、診断をお楽しみください。</p>';
       setTimeout(function(){ if(liff.closeWindow) liff.closeWindow(); },1500);
     });
