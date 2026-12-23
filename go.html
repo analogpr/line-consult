@@ -8,6 +8,7 @@ var k=new URLSearchParams(location.search).get('k')||'diag-sns';
 var d=D[k]||D['diag-sns'];
 document.getElementById('t').textContent=d[0]+'｜アナログPR 公式LINE';
 document.getElementById('q').src='data:image/png;base64,'+d[2];
+if(k.indexOf('-mail')>=0){document.getElementById('t').textContent='アナログPR 公式LINE';document.querySelector('p').innerHTML='スマホで下のQRコードを読み取ってください。<br>LINEアプリの友だち追加画面が開きます。';}else{document.querySelector('p').innerHTML='スマホで下のQRコードを読み取ってください。<br>LINEアプリのトーク画面が開き、「'+d[0]+'」が入力されています。<br>そのまま送信ボタンを押してください。';}
 var OA={"diag-mail": ["https://line.me/R/ti/p/@060jrpem", "公式LINE"], "event-mail": ["https://line.me/R/ti/p/@060jrpem", "公式LINE"], "diag-sns": ["https://line.me/R/oaMessage/@060jrpem/?%E7%84%A1%E6%96%9916%E3%82%BF%E3%82%A4%E3%83%97%E8%A8%BA%E6%96%AD", "無料16タイプ診断"], "event-sns": ["https://line.me/R/oaMessage/@060jrpem/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E6%83%85%E5%A0%B1", "イベント情報"]};
 if(/Instagram|Barcelona|FBAN|FBAV|FB_IAB|FBIOS|Twitter|LinkedInApp|musical_ly|BytedanceWebview|Snapchat/i.test(navigator.userAgent)){
   document.querySelector('p').innerHTML=(k.indexOf('-mail')>=0)?'下のボタンを押すとLINEアプリが開きます。<br>友だち追加してご覧ください。':('下のボタンを押すとLINEアプリが開きます。<br>「'+(OA[k]||OA['diag-sns'])[1]+'」とメッセージ欄に入力されているので、そのまま送信ボタンを押してください。');
